@@ -1,319 +1,119 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Adithya Renjit</title>
-<meta name="description" content="Adithya Renjit — mathematics &amp; physics at NYU. Deep learning, robotics research.">
-<link rel="icon" href="assets/favicon-16.png" sizes="16x16">
-<link rel="icon" href="assets/favicon.png" sizes="32x32">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<noscript><style>
-  /* no canvas, no track switching: show everything, stacked */
-  .track[hidden]{display:block !important}
-  .tabs{display:none}
-</style></noscript>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adithya Renjit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #14213d;
+      --cover: 'DM Sans', system-ui, sans-serif;
+      --accent: #e6392f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); }
+    body {
+      position: relative;
+      background: var(--bg) url('photos/landing/peacock.jpg') center / cover no-repeat;
+    }
+
+    .text-stack {
+      position: absolute;
+      top: 9vh;
+      left: 6vw;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      color: var(--ink);
+      z-index: 2;
+      max-width: 60vw;
+      font-family: var(--cover);
+    }
+    .text-main {
+      position: relative;
+      display: inline-block;
+      font-family: var(--cover);
+      font-weight: 700;
+      font-style: italic;
+      font-size: clamp(2.8rem, 3.9vw, 3.7rem);
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      text-align: left;
+      white-space: nowrap;
+      color: var(--ink);
+      opacity: 0;
+      transform: translateY(8px);
+      animation: fadeSlide 0.8s ease forwards;
+      animation-delay: 1.2s;
+    }
+    .subtext {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      line-height: 1;
+      font-family: var(--cover);
+      font-weight: 400;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 4px 0;
+      overflow: visible;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: fadeSlide 0.8s ease forwards;
+      animation-delay: 1.8s;
+    }
+    .subtext::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 1px;
+      width: 100%;
+      background: var(--ink);
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform 180ms ease;
+    }
+    .subtext:hover::after { transform: scaleX(1); }
+
+    .text-stack { animation: floaty 7s ease-in-out infinite; }
+    @keyframes floaty {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+      100% { transform: translateY(0); }
+    }
+
+    @media (max-aspect-ratio: 1/1) {
+      .text-stack {
+        top: 7vh;
+        left: 0; right: 0;
+        max-width: none;
+        align-items: center;
+        gap: 4px;
+        animation: floaty 6s ease-in-out infinite;
+      }
+      .text-main { text-align: center; font-size: clamp(2.3rem, 9.6vw, 3rem); white-space: nowrap; }
+      .subtext { text-align: center; }
+    }
+
+    @keyframes blink { 50% { background: transparent; } }
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+  </style>
 </head>
 <body>
-
-<canvas id="field" aria-hidden="true"></canvas>
-<div id="nebula" aria-hidden="true"></div>
-<div id="vignette" aria-hidden="true"></div>
-
-<main>
-
-  <!-- intro block: the only thing above the fold -->
-  <section class="view hero" id="home">
-    <div class="slab hero-slab">
-      <h1 class="hero-name">Adithya Renjit</h1>
-      <p class="hero-line">B.S., Mathematics &amp; Physics</p>
-      <a class="hero-mail" href="mailto:adithya.renjit@nyu.edu">adithya.renjit@nyu.edu</a>
-      <div class="hero-links">
-        <a href="https://github.com/adithya1309" target="_blank" rel="noopener" aria-label="GitHub">
-          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .271.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/adithyavrenjit/" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
-        </a>
-      </div>
-
-      <!-- these four ARE the navigation; each owns the whole page below -->
-      <nav class="tabs" aria-label="Sections">
-        <button data-track="about"      aria-current="true">About</button>
-        <button data-track="experience" aria-current="false">Experience</button>
-        <button data-track="projects"   aria-current="false">Projects</button>
-        <button data-track="glass"      aria-current="false">GLASS</button>
-      </nav>
-    </div>
-  </section>
-
-  <div id="tracks">
-
-    <div class="track" data-track="about">
-      <section class="view">
-        <div class="slab">
-          <p class="eyebrow">About me</p>
-          <div class="aboutrow">
-            <img class="avatar" src="assets/headshot.jpg" alt="Adithya Renjit" width="910" height="1214">
-            <div>
-              <h2 class="title title--sm">Currently exploring <strong>deep learning</strong>, researching
-                 <strong>robotics</strong> at New York University,
-                 and reading.</h2>
-            </div>
-          </div>
-          <p class="prev">Previously I was building <strong>data pipelines</strong> and
-             <strong>portfolio models</strong> for a Multi-Family Office, studying abroad in London,
-             and building <a href="aksharamala.html">Aksharamala</a>.</p>
-        </div>
-      </section>
-
-      <section class="view">
-        <div class="slab">
-          <p class="eyebrow">Education</p>
-          <div class="eduhead">
-            <h2 class="title">B.S. Mathematics &amp; Physics</h2>
-            <img class="edulogo" src="assets/nyu-torch.png" alt="NYU" width="347" height="600">
-          </div>
-          <details class="expand">
-            <summary>Full education</summary>
-            <div class="edu">
-              <ul class="entries">
-                <li>
-                  <div class="hd"><span class="t">New York University</span><span class="d">Tandon School of Engineering &amp; Courant Institute</span></div>
-                  <p class="s">B.S. in Mathematics &amp; Physics.</p>
-                </li>
-                <li>
-                  <div class="hd"><span class="t">Global Leaders and Scholars in STEM</span></div>
-                  <p class="s">Honors cohort built around research, professional development, and a global-challenge mission.</p>
-                </li>
-                <li>
-                  <div class="hd"><span class="t">Coursework</span></div>
-                  <p class="s">Multivariable Calculus, Linear Algebra, Ordinary Differential Equations, Probability &amp; Statistics,
-                     Physics I&ndash;III, Classical Mechanics, Electricity &amp; Magnetism, Modern Physics,
-                     Statics, Materials Science.</p>
-                </li>
-              </ul>
-            </div>
-          </details>
-          <div class="edu-badges">
-            <span class="chip">3.6 GPA</span>
-            <span class="chip">Honors Program</span>
-            <span class="chip">GLASS Scholar</span>
-            <span class="chip">Dean&rsquo;s List</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="view">
-        <div class="slab slab--narrow">
-          <p class="eyebrow">Interests</p>
-          <h2 class="title">Hiking and basketball, mostly.</h2>
-          <p>In my free time I go surfing, play pickup basketball, or do
-             LeetCode (100+ solved) :)</p>
-        </div>
-      </section>
-      <div class="totop">
-        <a href="#home">&uarr;&nbsp;&nbsp;Back to top</a>
-      </div>
-
-    </div>
-
-    <div class="track" data-track="experience" hidden>
-      <section class="view view--centred">
-        <div class="slab slab--wide">
-          <p class="eyebrow">Work</p>
-          <h2 class="title">Professional Experience.</h2>
-          <ul class="entries">
-            <li>
-              <div class="hd"><span class="t">Investment Intern &mdash; BRCPL</span>
-              <span class="d">May 2026 &mdash; Jul 2026</span></div>
-              <div class="s">Created data pipelines and portfolio models for an asset manager.</div>
-            </li>
-            <li>
-              <div class="hd"><span class="t">Teaching Assistant &mdash; NYU Engineering &amp; Design</span>
-              <span class="d">Sep 2025 &mdash; Present</span></div>
-              <div class="s">Led lab sections on digital logic, CAD, and C++, supporting soldering
-                  and Arduino builds.</div>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="view view--centred">
-        <div class="slab slab--wide">
-          <p class="eyebrow">Research Groups</p>
-          <h2 class="title">Contributing to.</h2>
-          <ul class="entries">
-            <li>
-              <div class="hd"><span class="t">FAMS Lab &mdash; NYU</span>
-              <span class="d">Sep 2026 &mdash; Present</span></div>
-              <div class="s">Focusing on soft robotics, artificial intelligence, and mechatronic systems.</div>
-            </li>
-            <li>
-              <div class="hd"><span class="t">Rogue Aerospace &mdash; NYU</span>
-              <span class="d">Sep 2025 &mdash; Present</span></div>
-              <div class="s">Building civilian-class rockets for competition.</div>
-            </li>
-          </ul>
-        </div>
-      </section>
-      <div class="totop">
-        <a href="#home">&uarr;&nbsp;&nbsp;Back to top</a>
-      </div>
-
-    </div>
-
-    <div class="track" data-track="projects" hidden>
-      <section class="view view--centred">
-        <div class="stack">
-          <p class="trackhead">Selected Projects</p>
-          <div class="slab slab--wide">
-                        <h2 class="title">Aksharamala</h2>
-            <p>A convolutional neural net and web app that teaches Malayalam script.</p>
-            <div class="embed">
-              <video src="demogif.mp4" title="Aksharamala demo"
-                autoplay loop muted playsinline preload="metadata"></video>
-            </div>
-            <div class="chips"><span class="chip">Python</span><span class="chip">PyTorch</span><span
-              class="chip">pandas</span><span class="chip">Completed</span><a class="chip chip--link"
-              href="https://youtu.be/Khj7lOnFQ6Q" target="_blank" rel="noopener">Demo</a></div>
-            <div class="totop totop--inline">
-              <a href="aksharamala.html">Read more</a><a href="https://adithya1309.github.io/aksharamala" target="_blank" rel="noopener">Try it out&nbsp;&nbsp;&rarr;</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="view view--centred">
-        <div class="slab slab--wide">
-                    <h2 class="title">pico-grpo</h2>
-          <p>Posttraining Evals</p>
-          <div class="chips"><span class="chip">PyTorch</span><span class="chip">vLLM</span><span class="chip">In progress</span></div>
-        </div>
-      </section>
-
-      <section class="view view--centred">
-        <div class="slab slab--wide">
-                    <h2 class="title">Solar Corona Inference</h2>
-          <p>Estimating what Solar Corona's look like in 3D based on surface B-Fields</p>
-          <div class="chips"><span class="chip">In progress</span></div>
-        </div>
-      </section>
-      <div class="totop">
-        <a href="#home">&uarr;&nbsp;&nbsp;Back to top</a>
-      </div>
-
-    </div>
-
-    <div class="track" data-track="glass" hidden>
-      <section class="view">
-        <div class="slab">
-          <p class="eyebrow">Overview</p>
-          <h2 class="title">What GLASS is.</h2>
-          <p class="quote">&ldquo;The Global Leaders and Scholars in STEM (GLASS) program brings together
-             and supports high-achieving undergraduates with the potential for becoming global leaders
-             in innovation, technology, research, and entrepreneurship.&rdquo;</p>
-        </div>
-      </section>
-
-      <section class="view view--centred">
-        <div class="stack">
-          <div class="slab slab--wide mission">
-            <p class="eyebrow">Mission Statement</p>
-            <h2 class="mission-title">Global Challenge</h2>
-            <blockquote class="pull">&ldquo;Improving access through efficient and sustainable infrastructure.&rdquo;</blockquote>
-            <p>As a <strong>mathematics &amp; physics</strong> student, and someone who grew up volunteering
-               at underprivileged communities across Borneo, I understood firsthand that engineers have
-               the potential to bridge social and economic gaps by designing
-               <strong>affordable infrastructure</strong> and creating
-               <strong>innovative, sustainable technologies</strong>.</p>
-            <p>Being a <strong>GLASS Scholar</strong> gives me access to the resources required to turn my
-               ambitions into a reality, and it makes achieving my goals a little easier. Through the
-               three-year program I can see myself growing both professionally and personally into
-               somebody who can leave a <strong>lasting positive impact</strong> on not only my local
-               community but the world too.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="view view--centred">
-        <div class="pair">
-          <div class="slab">
-            <p class="eyebrow">Goals</p>
-            <h2 class="title">UN Sustainable Development Goals (SDGs)</h2>
-            <ul class="entries">
-              <li><div class="hd"><span class="t">Reduced Inequalities</span></div></li>
-              <li><div class="hd"><span class="t">Quality Education</span></div></li>
-            </ul>
-          </div>
-          <div class="slab">
-            <p class="eyebrow">Focus</p>
-            <h2 class="title">Impact Areas</h2>
-            <ul class="entries">
-              <li><div class="hd"><span class="t">Quantum Science &amp; Technologies</span></div></li>
-              <li><div class="hd"><span class="t">Industrial, Urban &amp; Environmental Sustainability</span></div></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="view view--centred">
-        <div class="stack stack--windows">
-          <p class="trackhead">The Five Windows</p>
-          <div class="slab slab--head">
-            <h2 class="title">The five GLASS competencies.</h2>
-            <p>GLASS develops mastery across five areas. Each window gets its own page tracking
-               goals, plans, and progress.</p>
-          </div>
-          <div class="ring">
-          <a class="win" href="#" style="--x:50%;--y:10%">
-            <span class="win-num">01</span>
-            <span class="win-title">Professional Development</span>
-            <span class="win-desc">Internships, research, certifications, and conferences that build the engineering career.</span>
-            <span class="win-go">Open window &rarr;</span>
-          </a>
-          <a class="win" href="#" style="--x:84%;--y:38%">
-            <span class="win-num">02</span>
-            <span class="win-title">Academic Excellence</span>
-            <span class="win-desc">Rigorous coursework, research, and design work at the core of the honors curriculum.</span>
-            <span class="win-go">Open window &rarr;</span>
-          </a>
-          <a class="win" href="#" style="--x:71%;--y:82%">
-            <span class="win-num">03</span>
-            <span class="win-title">Commitment to Service</span>
-            <span class="win-desc">Service learning, mentoring, and community engagement tied to the SDGs and Impact Areas.</span>
-            <span class="win-go">Open window &rarr;</span>
-          </a>
-          <a class="win" href="#" style="--x:29%;--y:82%">
-            <span class="win-num">04</span>
-            <span class="win-title">Global Competency</span>
-            <span class="win-desc">The required semester abroad and the cross-cultural work that widens an engineering perspective.</span>
-            <span class="win-go">Open window &rarr;</span>
-          </a>
-          <a class="win" href="#" style="--x:16%;--y:38%">
-            <span class="win-num">05</span>
-            <span class="win-title">Leadership Development</span>
-            <span class="win-desc">Team leadership, mentoring, and the cohort seminar series.</span>
-            <span class="win-go">Open window &rarr;</span>
-          </a>
-            </div>
-        </div>
-      </section>
-      <div class="totop">
-        <a href="#home">&uarr;&nbsp;&nbsp;Back to top</a>
-      </div>
-
-
-    </div>
-
+  <div class="text-stack">
+    <div class="text-main"><span class="first">Adithya</span>&nbsp;Renjit</div>
+    <a class="subtext" href="about.html" aria-label="Enter site">&rarr;</a>
   </div>
-</main>
-
-<!-- footer removed: socials, scroll indicator and place slot all dropped -->
-
-<script src="galaxy.js"></script>
 </body>
 </html>

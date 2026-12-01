@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About / Adithya Renjit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fefdfb;
+      --ink: #161616;
+      --muted: #5f5b56;
+      --line: rgba(22, 22, 22, 0.14);
+      --accent: #14213d;
+      --sans: 'DM Sans', system-ui, sans-serif;
+      --serif: 'Fraunces', Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-variation-settings: 'SOFT' 50, 'WONK' 1;
+      font-weight: 400;
+    }
+    body { background: transparent; }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: -60px;
+      z-index: -1;
+      background:
+        linear-gradient(rgba(254, 253, 251, 0.72), rgba(254, 253, 251, 0.72)),
+        url('photos/landing/peacock.jpg') center / cover no-repeat;
+      filter: blur(24px);
+    }
+
+    /* Nav */
+    .topbar {
+      width: min(1240px, calc(100vw - 48px));
+      margin: 20px auto 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      font-size: 0.74rem;
+      font-family: var(--serif);
+    }
+    .topbar .wordmark {
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--sans);
+      font-weight: 500;
+      position: relative;
+    }
+    .topbar .wordmark::after,
+    .topbar nav a::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -2px;
+      height: 1px; width: 100%;
+      background: var(--ink);
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform 180ms ease;
+    }
+    .topbar .wordmark:hover::after { transform: scaleX(1); }
+    .topbar nav { display: flex; gap: 24px; }
+    .topbar nav a {
+      color: var(--ink);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 2px;
+    }
+    .topbar nav a:hover::after,
+    .topbar nav a.active::after { transform: scaleX(1); }
+    .topbar-right { display: flex; align-items: center; gap: 28px; }
+    .topbar .contact-links { display: flex; align-items: center; gap: 14px; }
+    .topbar .contact-links a {
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      transition: color 160ms ease, transform 160ms ease;
+    }
+    .topbar .contact-links a:hover { color: var(--ink); transform: translateY(-1px); }
+    .topbar .contact-links svg { width: 17px; height: 17px; display: block; }
+
+    main {
+      width: min(1240px, calc(100vw - 48px));
+      margin: 0 auto 100px;
+    }
+
+    /* Hero */
+    .about-hero {
+      border-top: 1px solid var(--line);
+      padding: clamp(40px, 7vw, 80px) 0 clamp(36px, 6vw, 68px);
+      display: grid;
+      grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+      gap: clamp(32px, 6vw, 80px);
+      align-items: start;
+    }
+    .about-left { display: grid; gap: 24px; min-width: 0; }
+    /* same title treatment as .page-head h1 on Projects */
+    .about-name {
+      font-family: var(--sans);
+      font-size: clamp(2.8rem, 6.5vw, 5rem);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+      line-height: 1.02;
+    }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap;
+    }
+    .about-lede {
+      color: var(--muted);
+      font-size: clamp(0.93rem, 1.4vw, 1rem);
+      line-height: 1.62;
+      max-width: 52ch;
+    }
+    .about-bio {
+      font-size: clamp(0.91rem, 1.3vw, 0.98rem);
+      line-height: 1.72;
+      color: #3a3730;
+      max-width: 56ch;
+      display: grid;
+      gap: 16px;
+    }
+    .about-bio a { color: var(--accent); text-underline-offset: 3px; }
+    .about-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+    .about-links a {
+      font-family: var(--serif);
+      color: #4a4640;
+      text-decoration: none;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 13px;
+      transition: color 160ms ease, border-color 160ms ease;
+    }
+    .about-links a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Photo */
+    .about-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: 4px;
+      background: #e8e4dc;
+    }
+    .about-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+
+    /* Education */
+    .edu-block {
+      padding-block: clamp(36px, 5vw, 56px);
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 26px;
+    }
+    .block-label {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+    .edu-list { list-style: none; display: grid; gap: 30px; }
+    .edu-item {
+      display: grid;
+      grid-template-columns: 9rem minmax(0, 1fr);
+      gap: 4px 32px;
+    }
+    .edu-years {
+      font-family: var(--serif);
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      padding-top: 0.3em;
+    }
+    .edu-body { display: grid; gap: 6px; min-width: 0; }
+    .edu-name {
+      font-family: var(--sans);
+      font-size: clamp(1.1rem, 1.9vw, 1.35rem);
+      font-weight: 500;
+      line-height: 1.3;
+    }
+    .edu-detail {
+      font-size: 0.82rem;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .edu-note {
+      font-family: var(--serif);
+      font-size: 0.78rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+
+    /* Animations: a short staggered rise on load; content is never left hidden */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: none; }
+    }
+    .topbar, .about-hero, .edu-block {
+      animation: rise 700ms cubic-bezier(.22,.61,.36,1) both;
+    }
+    .about-hero    { animation-delay: 70ms; }
+    .edu-block     { animation-delay: 140ms; }
+    @media (prefers-reduced-motion: reduce) {
+      .topbar, .about-hero, .edu-block { animation: none; }
+    }
+
+    @media (max-width: 760px) {
+      .about-hero { grid-template-columns: 1fr; }
+      .about-photo { max-width: 420px; }
+      .edu-item { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .topbar nav { gap: 14px; }
+      .about-name { font-size: clamp(2.2rem, 9vw, 3.2rem); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="index.html">Adithya Renjit</a>
+    <div class="topbar-right">
+      <nav>
+        <a href="about.html" class="active">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="glass.html">GLASS</a>
+      </nav>
+      <div class="contact-links">
+        <a href="mailto:adithya.renjit@nyu.edu" aria-label="Email" title="adithya.renjit@nyu.edu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>
+        </a>
+        <a href="https://github.com/adithya1309" target="_blank" rel="noreferrer" aria-label="GitHub" title="github.com/adithya1309">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/adithyavrenjit/" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="linkedin.com/in/adithyavrenjit">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="about-hero">
+      <div class="about-left">
+        <h1 class="visually-hidden">Adithya Renjit</h1>
+        <p class="about-lede">B.S. Mathematics &amp; Physics at New York University<br>Tandon School of Engineering and Courant Institute</p>
+        <div class="about-bio">
+          <p>Currently exploring deep learning, researching robotics at New York University, and reading.</p>
+          <p>I am a member of NYU Tandon&rsquo;s Rocketry Team, Rogue Aerospace; a Researcher at the Flexible AI-Enabled Mechatronics Systems Lab (FAMS); and a member of GLASS, the STEM Honors Program.</p>
+          <p>Outside of work, I typically spend my free time playing pickup basketball, hiking, or playing pool. I enjoy competitive programming and spent the summer self-learning basic Data Structure &amp; Algorithms to start LeetCoding for fun.</p>
+        </div>
+      </div>
+      <figure class="about-photo">
+        <img src="assets/about-photo.png" alt="Adithya Renjit" />
+      </figure>
+    </section>
+
+    <section class="edu-block">
+      <h2 class="block-label">Education</h2>
+      <ol class="edu-list">
+        <li class="edu-item">
+          <p class="edu-years">2024-2028</p>
+          <div class="edu-body">
+            <p class="edu-name">New York University</p>
+            <p class="edu-detail">B.S. Mathematics &amp; Physics<br>Tandon School of Engineering and Courant Institute<br>Coursework: Multivariable Calculus, Linear Algebra, ODEs, Probability &amp; Statistics, Physics I-III, Analytical Mechanics, Electricity &amp; Magnetism, Modern Physics, Statics, Materials Science</p>
+            <p class="edu-note">GPA 3.6 · Honors Program · Dean&rsquo;s List</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+</body>
+</html>

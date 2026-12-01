@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects / Adithya Renjit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fefdfb;
+      --ink: #161616;
+      --muted: #5f5b56;
+      --line: rgba(22, 22, 22, 0.14);
+      --accent: #14213d;
+      --sans: 'DM Sans', system-ui, sans-serif;
+      --serif: 'Fraunces', Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-variation-settings: 'SOFT' 50, 'WONK' 1;
+    }
+    body { background: transparent; }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: -60px;
+      z-index: -1;
+      background:
+        linear-gradient(rgba(254, 253, 251, 0.72), rgba(254, 253, 251, 0.72)),
+        url('photos/landing/peacock.jpg') center / cover no-repeat;
+      filter: blur(24px);
+    }
+
+    /* Nav */
+    .topbar {
+      width: min(1240px, calc(100vw - 48px));
+      margin: 20px auto 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      font-size: 0.74rem;
+    }
+    .topbar .wordmark {
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--sans);
+      font-weight: 500;
+      position: relative;
+    }
+    .topbar .wordmark::after,
+    .topbar nav a::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -2px;
+      height: 1px; width: 100%;
+      background: var(--ink);
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform 180ms ease;
+    }
+    .topbar .wordmark:hover::after { transform: scaleX(1); }
+    .topbar nav { display: flex; gap: 24px; }
+    .topbar nav a {
+      color: var(--ink);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 2px;
+    }
+    .topbar nav a:hover::after,
+    .topbar nav a.active::after { transform: scaleX(1); }
+
+    /* Layout */
+    main {
+      width: min(1240px, calc(100vw - 48px));
+      margin: 0 auto 100px;
+    }
+
+    /* Page head */
+    .page-head {
+      border-top: 1px solid var(--line);
+      padding: clamp(36px, 6vw, 64px) 0 clamp(28px, 4.5vw, 48px);
+      display: grid;
+      gap: 12px;
+    }
+    .page-head h1 {
+      font-family: var(--sans);
+      font-size: clamp(2.8rem, 6.5vw, 5rem);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+      line-height: 1.02;
+      text-align: center;
+    }
+    .page-head p {
+      font-family: var(--serif);
+      color: var(--muted);
+      font-size: clamp(0.93rem, 1.4vw, 1rem);
+      line-height: 1.62;
+      max-width: 58ch;
+    }
+    .gh-link {
+      justify-self: center;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      transition: color 160ms ease, transform 160ms ease;
+    }
+    .gh-link:hover { color: var(--ink); transform: translateY(-1px); }
+    .gh-link svg { width: 26px; height: 26px; display: block; }
+    .page-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .page-links a {
+      text-decoration: none;
+      color: #4a4640;
+      font-family: var(--serif);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 13px;
+      transition: color 160ms ease, border-color 160ms ease;
+    }
+    .page-links a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Project rows */
+    .project-row {
+      display: grid;
+      grid-template-columns: 48% minmax(0, 1fr);
+      gap: clamp(32px, 5vw, 72px);
+      padding: clamp(48px, 7vw, 80px) 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+    .project-row.reversed {
+      grid-template-columns: minmax(0, 1fr) 48%;
+    }
+    .project-row.reversed .project-img { order: 2; }
+    .project-row.reversed .project-text { order: 1; }
+
+    .project-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: 4px;
+      background: #e8e4dc;
+    }
+    .project-img img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      transition: transform 600ms cubic-bezier(.25,.46,.45,.94);
+    }
+    .project-row:hover .project-img img { transform: scale(1.04); }
+
+    .project-text {
+      display: grid;
+      gap: 18px;
+      align-content: start;
+      padding-top: 6px;
+    }
+    .project-meta {
+      font-family: var(--serif);
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+    .project-text h2 {
+      font-family: var(--sans);
+      font-size: clamp(1.4rem, 2.7vw, 2.1rem);
+      font-weight: 500;
+      line-height: 1.18;
+      letter-spacing: 0.005em;
+    }
+    .project-text p {
+      font-family: var(--serif);
+      font-size: clamp(0.91rem, 1.3vw, 0.98rem);
+      line-height: 1.72;
+      color: #3a3730;
+      max-width: 50ch;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #4a4640;
+      font-family: var(--serif);
+    }
+
+    .stat-row {
+      display: flex;
+      gap: 44px;
+      flex-wrap: wrap;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      margin-top: 4px;
+    }
+    .stat .num {
+      display: block;
+      font-family: var(--sans);
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .stat .lbl {
+      display: block;
+      font-family: var(--serif);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .more-projects { border-bottom: 1px solid var(--line); }
+    .more-projects > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: clamp(28px, 4vw, 40px) 0;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      transition: color 160ms ease;
+    }
+    .more-projects > summary::-webkit-details-marker { display: none; }
+    .more-projects > summary::after {
+      content: '';
+      width: 7px; height: 7px;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: translateY(-2px) rotate(45deg);
+      transition: transform 200ms ease;
+    }
+    .more-projects[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+    .more-projects > summary:hover { color: var(--ink); }
+    .more-projects .project-row:last-child { border-bottom: none; }
+
+    /* Scroll animations */
+    .js-animate .reveal-target {
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 820ms cubic-bezier(.22,.61,.36,1),
+        transform 820ms cubic-bezier(.22,.61,.36,1);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+    .js-animate .reveal-target.reveal-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .js-animate .reveal-target { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .project-row,
+      .project-row.reversed {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: clamp(36px, 6vw, 56px) 0;
+      }
+      .project-row.reversed .project-img { order: 0; }
+      .project-row.reversed .project-text { order: 0; }
+      .project-img { aspect-ratio: 16 / 9; }
+    }
+    @media (max-width: 560px) {
+      .topbar nav { gap: 14px; }
+      .page-head h1 { font-size: clamp(2.2rem, 9vw, 3.2rem); }
+      .project-text h2 { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="index.html">Adithya Renjit</a>
+    <nav>
+      <a href="about.html">About</a>
+      <a href="projects.html" class="active">Projects</a>
+      <a href="glass.html">GLASS</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <h1>Projects</h1>
+      <a class="gh-link" href="https://github.com/adithya1309" target="_blank" rel="noreferrer" aria-label="GitHub" title="github.com/adithya1309"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </section>
+
+    <article class="project-row">
+      <figure class="project-img">
+        <video src="demogif.mp4" title="Aksharamala demo" autoplay loop muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block"></video>
+      </figure>
+      <div class="project-text">
+        <p class="project-meta">Completed</p>
+        <h2>Aksharamala</h2>
+        <p>A convolutional neural net and web app that teaches Malayalam script.</p>
+        <div class="tag-row">
+          <span class="tag">Python</span>
+          <span class="tag">PyTorch</span>
+          <span class="tag">pandas</span>
+        </div>
+        <div class="page-links">
+          <a href="aksharamala.html">Read more</a>
+          <a href="https://adithya1309.github.io/aksharamala" target="_blank" rel="noreferrer">Try it out</a>
+          <a href="https://youtu.be/Khj7lOnFQ6Q" target="_blank" rel="noreferrer">Demo</a>
+        </div>
+      </div>
+    </article>
+
+    <details class="more-projects">
+      <summary>In progress</summary>
+      <article class="project-row reversed">
+        <figure class="project-img"></figure>
+        <div class="project-text">
+          <p class="project-meta">In progress</p>
+          <h2>pico-grpo</h2>
+          <p>Post-training evals.</p>
+          <div class="tag-row">
+            <span class="tag">PyTorch</span>
+            <span class="tag">vLLM</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-row">
+        <figure class="project-img"></figure>
+        <div class="project-text">
+          <p class="project-meta">In progress</p>
+          <h2>Solar Corona Inference</h2>
+          <p>Estimating what the solar corona looks like in 3D from surface magnetic fields.</p>
+        </div>
+      </article>
+
+      <article class="project-row reversed">
+        <figure class="project-img"></figure>
+        <div class="project-text">
+          <p class="project-meta">NYU FAMS Lab</p>
+          <h2>VLA-lite</h2>
+        </div>
+      </article>
+    </details>
+  </main>
+
+  <script>
+    (() => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.body.classList.add('js-animate');
+      const targets = Array.from(document.querySelectorAll(
+        '.topbar, .page-head, .project-row'
+      ));
+      targets.forEach((el, i) => {
+        el.classList.add('reveal-target');
+        el.style.setProperty('--reveal-delay', `${(i % 3) * 60}ms`);
+      });
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('reveal-in');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.05, rootMargin: '0px 0px -4% 0px' });
+      targets.forEach(el => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>
