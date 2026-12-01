@@ -1,92 +1,323 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aksharamala | Adithya Renjit</title>
-<meta name="description" content="Aksharamala, a CNN that recognises 85 handwritten Malayalam characters, trained in PyTorch and run entirely in the browser with ONNX Runtime Web.">
-<link rel="icon" href="assets/favicon-16.png" sizes="16x16">
-<link rel="icon" href="assets/favicon.png" sizes="32x32">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<style>
-  /* ponytail: page-local article styles. This page is a long-form write-up,
-     not the full-viewport scroll sections the rest of the site uses */
-  .doc{padding:clamp(60px,8vw,110px) clamp(20px,6vw,96px) 0}
-  .doc-inner{width:100%;max-width:900px;margin:0 auto}
-  .doc h2{font-size:clamp(1.3rem,2.6vw,1.9rem);font-weight:300;letter-spacing:.01em;
-          line-height:1.25;margin:62px 0 18px;padding-top:26px;border-top:1px solid var(--w-10)}
-  .doc h3{font-size:1.05rem;font-weight:400;color:var(--lilac-hi);margin:36px 0 14px}
-  .doc p{color:rgba(255,255,255,.74);font-size:1rem;margin:0 0 16px;max-width:74ch}
-  .doc p strong{color:var(--white);font-weight:400}
-  .doc a{color:var(--lilac);text-decoration:none;border-bottom:1px solid rgba(227,155,243,.35)}
-  .doc a:hover{color:var(--lilac-hi);border-color:var(--lilac)}
-  .doc ul{color:rgba(255,255,255,.74);font-size:1rem;padding-left:20px;margin:0 0 16px;max-width:74ch}
-  .doc li{margin-bottom:10px}
-  .lead{font-size:1.1rem;color:rgba(255,255,255,.85);max-width:70ch}
-  pre{margin:20px 0;padding:22px 24px;overflow-x:auto;
-      background:rgba(0,0,0,.55);border:1px solid var(--w-10);border-radius:8px;
-      -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
-  pre code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;line-height:1.75;
-           color:rgba(255,255,255,.82);white-space:pre}
-  code .c{color:var(--lilac-dim)}
-  p code,li code,td code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82em;
-        color:var(--lilac-hi);background:var(--w-05);border:1px solid var(--w-10);
-        border-radius:4px;padding:1px 5px}
-  .flow{margin:22px 0;padding:18px 22px;overflow-x:auto;text-align:center;
-        border:1px solid var(--w-10);border-radius:8px;background:var(--w-05);
-        font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.76rem;
-        letter-spacing:.04em;color:rgba(255,255,255,.7);white-space:nowrap}
-  .flow b{color:var(--lilac);font-weight:400}
-  .tablewrap{overflow-x:auto;margin:22px 0}
-  table{border-collapse:collapse;width:100%;min-width:380px;font-size:.92rem}
-  th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--w-10);
-        color:rgba(255,255,255,.74)}
-  th{font-size:.63rem;text-transform:uppercase;letter-spacing:.2em;color:var(--gray);font-weight:400}
-  td:last-child,th:last-child{text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace}
-  tr.key td{color:var(--white)}
-  tr.key td:last-child{color:var(--lilac-hi)}
-  figure{margin:30px 0 26px}
-  figure img{width:100%;display:block;border:1px solid var(--w-10);border-radius:8px;
-             background:#fff;padding:10px}
-  figcaption{font-size:.7rem;letter-spacing:.06em;color:var(--gray);margin-top:10px;text-align:center}
-  .refs{font-size:.85rem;color:rgba(255,255,255,.6);max-width:74ch}
-  @media (max-width:900px){
-    .doc{padding:60px 18px 0}
-    .doc h2{margin-top:46px}
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aksharamala / Adithya Renjit</title>
+  <meta name="description" content="Aksharamala, a CNN that recognises 85 handwritten Malayalam characters, trained in PyTorch and run entirely in the browser with ONNX Runtime Web.">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16">
+  <link rel="icon" href="assets/favicon.png" sizes="32x32">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fefdfb;
+      --ink: #161616;
+      --muted: #5f5b56;
+      --body: #3a3730;
+      --line: rgba(22, 22, 22, 0.14);
+      --accent: #14213d;
+      --sans: 'DM Sans', system-ui, sans-serif;
+      --serif: 'Fraunces', Georgia, serif;
+      --code: ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-variation-settings: 'SOFT' 50, 'WONK' 1;
+    }
+    body { background: transparent; }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: -60px;
+      z-index: -1;
+      background:
+        linear-gradient(rgba(254, 253, 251, 0.72), rgba(254, 253, 251, 0.72)),
+        url('photos/landing/peacock.jpg') center / cover no-repeat;
+      filter: blur(24px);
+    }
+
+    /* Nav */
+    .topbar {
+      width: min(1240px, calc(100vw - 48px));
+      margin: 20px auto 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      font-size: 0.74rem;
+    }
+    .topbar .wordmark {
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--sans);
+      font-weight: 500;
+      position: relative;
+    }
+    .topbar .wordmark::after,
+    .topbar nav a::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -2px;
+      height: 1px; width: 100%;
+      background: var(--ink);
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform 180ms ease;
+    }
+    .topbar .wordmark:hover::after { transform: scaleX(1); }
+    .topbar nav { display: flex; gap: 24px; }
+    .topbar nav a {
+      color: var(--ink);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 2px;
+    }
+    .topbar nav a:hover::after,
+    .topbar nav a.active::after { transform: scaleX(1); }
+
+    main {
+      width: min(1240px, calc(100vw - 48px));
+      margin: 0 auto;
+    }
+
+    /* Hero */
+    .hero {
+      border-top: 1px solid var(--line);
+      padding: clamp(36px, 6vw, 64px) 0 clamp(28px, 4.5vw, 48px);
+      display: grid;
+      justify-items: center;
+      text-align: center;
+      gap: 18px;
+    }
+    .label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+    .hero h1 {
+      font-family: var(--sans);
+      font-size: clamp(2.8rem, 6.5vw, 5rem);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      line-height: 1.02;
+      color: var(--accent);
+    }
+    .hero h1 a { color: inherit; text-decoration: none; }
+    .hero h1 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+    .hero .intro {
+      font-size: clamp(0.97rem, 1.5vw, 1.08rem);
+      line-height: 1.68;
+      color: var(--body);
+      max-width: 62ch;
+    }
+    .embed {
+      width: min(860px, 100%);
+      margin-top: 10px;
+      overflow: hidden;
+      border-radius: 4px;
+      background: #111;
+    }
+    .embed video { width: 100%; display: block; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .chip {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #4a4640;
+      text-decoration: none;
+      transition: color 160ms ease, border-color 160ms ease;
+    }
+    a.chip:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* Write-up */
+    .doc {
+      max-width: 860px;
+      margin: 0 auto;
+      padding-top: clamp(20px, 4vw, 40px);
+    }
+    .doc h2 {
+      font-family: var(--sans);
+      font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--accent);
+      margin: 62px 0 18px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+    }
+    .doc h3 {
+      font-family: var(--sans);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin: 36px 0 14px;
+    }
+    .doc p, .doc ul {
+      font-size: clamp(0.95rem, 1.3vw, 1.02rem);
+      line-height: 1.72;
+      color: var(--body);
+      margin: 0 0 16px;
+      max-width: 72ch;
+    }
+    .doc ul { padding-left: 20px; }
+    .doc li { margin-bottom: 10px; }
+    .doc strong { color: var(--ink); font-weight: 600; }
+    .doc a { color: var(--accent); text-underline-offset: 3px; }
+    .doc .lead { font-size: clamp(1.05rem, 1.6vw, 1.15rem); color: var(--ink); }
+
+    pre {
+      margin: 20px 0;
+      padding: 22px 24px;
+      overflow-x: auto;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+    pre code {
+      font-family: var(--code);
+      font-size: 0.8rem;
+      line-height: 1.75;
+      color: #26241f;
+      white-space: pre;
+    }
+    code .c { color: #8a847b; }
+    p code, li code {
+      font-family: var(--code);
+      font-size: 0.85em;
+      color: var(--accent);
+      background: rgba(20, 33, 61, 0.06);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 1px 5px;
+    }
+    .flow {
+      margin: 22px 0;
+      padding: 18px 22px;
+      overflow-x: auto;
+      text-align: center;
+      white-space: nowrap;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.55);
+      font-family: var(--code);
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .flow b { color: var(--accent); font-weight: 600; }
+
+    .tablewrap { overflow-x: auto; margin: 22px 0; }
+    table { border-collapse: collapse; width: 100%; min-width: 380px; font-size: 0.95rem; }
+    th, td {
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      color: var(--body);
+    }
+    th {
+      font-size: 0.68rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+    td:last-child, th:last-child { text-align: right; }
+    td:last-child { font-family: var(--code); font-size: 0.88rem; }
+    tr.key td { color: var(--ink); font-weight: 600; }
+    tr.key td:last-child { color: var(--accent); }
+
+    figure { margin: 30px 0 26px; }
+    figure img {
+      width: 100%;
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      padding: 10px;
+    }
+    figcaption {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 10px;
+      text-align: center;
+    }
+    .doc .refs { font-size: 0.88rem; color: var(--muted); }
+    .doc .chips { justify-content: flex-start; }
+
+    .back {
+      text-align: center;
+      padding: 80px 0 100px;
+    }
+    .back a {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 160ms ease;
+    }
+    .back a:hover { color: var(--ink); }
+
+    @media (max-width: 860px) {
+      .doc h2 { margin-top: 46px; }
+    }
+    @media (max-width: 560px) {
+      .topbar nav { gap: 14px; }
+      .hero h1 { font-size: clamp(2.2rem, 9vw, 3.2rem); }
+    }
+  </style>
 </head>
 <body>
+  <header class="topbar">
+    <a class="wordmark" href="index.html">Adithya Renjit</a>
+    <nav>
+      <a href="about.html">About</a>
+      <a href="projects.html" class="active">Projects</a>
+      <a href="glass.html">GLASS</a>
+    </nav>
+  </header>
 
-<!-- ponytail: no canvas here, so no galaxy.js; the nebula/vignette layers are pure CSS -->
-<div id="nebula" aria-hidden="true"></div>
-<div id="vignette" aria-hidden="true"></div>
-
-<main>
-
-  <section class="view view--centred">
-    <div class="slab slab--wide">
-      <p class="eyebrow">Project</p>
-      <h2 class="title"><a class="title-link" href="https://adithya1309.github.io/aksharamala" target="_blank" rel="noopener">Aksharamala</a></h2>
-      <p>A convolutional network that recognises 85 handwritten Malayalam characters, trained in
+  <main>
+    <section class="hero">
+      <p class="label">Project</p>
+      <h1><a href="https://adithya1309.github.io/aksharamala" target="_blank" rel="noopener">Aksharamala</a></h1>
+      <p class="intro">A convolutional network that recognises 85 handwritten Malayalam characters, trained in
          PyTorch and run entirely in the browser through ONNX Runtime Web. Draw a character on the
          canvas and the model reads it back to you, with a confidence score attached.</p>
       <div class="embed">
-        <video src="demogif.mp4" title="Aksharamala demo"
-          autoplay loop muted playsinline preload="metadata"></video>
+        <video src="demogif.mp4" title="Aksharamala demo" autoplay loop muted playsinline preload="metadata"></video>
       </div>
-      <div class="chips"><span class="chip">Python</span><span class="chip">PyTorch</span><span
-        class="chip">ONNX Runtime Web</span><span class="chip">Completed</span><a class="chip chip--link"
-        href="https://github.com/adithya1309/aksharamala" target="_blank" rel="noopener">GitHub</a><a
-        class="chip chip--link" href="https://youtu.be/Khj7lOnFQ6Q" target="_blank" rel="noopener">Demo</a></div>
-    </div>
-  </section>
+      <div class="chips">
+        <span class="chip">Python</span>
+        <span class="chip">PyTorch</span>
+        <span class="chip">ONNX Runtime Web</span>
+        <span class="chip">Completed</span>
+        <a class="chip" href="https://github.com/adithya1309/aksharamala" target="_blank" rel="noopener">GitHub</a>
+        <a class="chip" href="https://youtu.be/Khj7lOnFQ6Q" target="_blank" rel="noopener">Demo</a>
+      </div>
+    </section>
 
-  <article class="doc">
-   <div class="doc-inner">
+    <article class="doc">
 
     <p class="lead">Malayalam has a lot of visually similar shapes, which makes flashcards a poor way
       in. Recognising a character is a different skill from producing one, so Aksharamala asks you to
@@ -262,18 +493,19 @@ assert (torch_out.argmax(1) == onnx_out.argmax(1)).all(), "ONNX predicts a diffe
 
     <h2>Libraries used</h2>
     <div class="chips">
-      <span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">torchvision</span
-      ><span class="chip">ONNX</span><span class="chip">ONNX Runtime Web</span><span class="chip">pandas</span>
+      <span class="chip">Python</span>
+      <span class="chip">PyTorch</span>
+      <span class="chip">torchvision</span>
+      <span class="chip">ONNX</span>
+      <span class="chip">ONNX Runtime Web</span>
+      <span class="chip">pandas</span>
     </div>
 
-   </div>
-  </article>
+    </article>
 
-  <div class="totop" style="padding-top:80px">
-    <a href="index.html">&larr;&nbsp;&nbsp;Back to projects</a>
-  </div>
-
-</main>
-
+    <div class="back">
+      <a href="projects.html">&larr;&nbsp;&nbsp;Back to projects</a>
+    </div>
+  </main>
 </body>
 </html>
