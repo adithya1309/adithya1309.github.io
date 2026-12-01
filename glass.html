@@ -75,6 +75,7 @@
     }
     .topbar .wordmark:hover::after { transform: scaleX(1); }
     .topbar nav { display: flex; gap: 24px; }
+    .topbar nav a { font-family: var(--sans); font-weight: 500; }
     .topbar nav a {
       color: var(--ink);
       text-decoration: none;
@@ -179,7 +180,6 @@
       border-bottom: 1px solid var(--line);
       align-items: start;
     }
-    .xp-row.text-only { grid-template-columns: minmax(0, 1fr); }
     .xp-row.reversed {
       grid-template-columns: minmax(0, 1fr) 46%;
     }
@@ -377,6 +377,66 @@
     .abstract-block { margin-inline: auto; text-align: center; }
     .abstract-block .tag-row { justify-content: center; }
 
+    .windows { list-style: none; }
+    .windows li {
+      display: grid;
+      grid-template-columns: 3rem minmax(10rem, 16rem) minmax(0, 1fr);
+      gap: 4px 24px;
+      align-items: baseline;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .win-num { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.08em; }
+    .win-title { font-family: var(--sans); font-size: 1.1rem; font-weight: 500; color: var(--ink); }
+    .win-desc { font-size: 0.92rem; line-height: 1.6; color: #3a3730; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: clamp(28px, 4vw, 40px);
+    }
+    .gallery[hidden] { display: none; }
+    .gallery-more { padding-top: 16px; }
+    .gallery-toggle {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 28px auto clamp(60px, 8vw, 100px);
+      background: none;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      transition: color 160ms ease;
+    }
+    .gallery-toggle:hover { color: var(--ink); }
+    .gallery-toggle::after {
+      content: '';
+      width: 7px; height: 7px;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: translateY(-2px) rotate(45deg);
+      transition: transform 200ms ease;
+    }
+    .gallery-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
+    .gallery-tile {
+      aspect-ratio: 3 / 4;
+      border-radius: 4px;
+      background: rgba(232, 228, 220, 0.75);
+      overflow: hidden;
+    }
+    .gallery-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    @media (max-width: 760px) {
+      .windows li { grid-template-columns: 2.5rem minmax(0, 1fr); }
+      .win-desc { grid-column: 2; }
+      .gallery { grid-template-columns: minmax(0, 1fr); }
+    }
+
     /* Scroll animations */
     .js-animate .reveal-target {
       opacity: 0;
@@ -467,41 +527,33 @@
 
     <h2 class="section-heading" id="windows">The Five Windows</h2>
 
-    <article class="xp-row text-only">
-      <div class="xp-text">
-        <p class="xp-meta">01</p>
-        <h3>Professional Development</h3>
-        <p>Internships, research, certifications, and conferences that build the engineering career.</p>
-      </div>
-    </article>
-    <article class="xp-row text-only">
-      <div class="xp-text">
-        <p class="xp-meta">02</p>
-        <h3>Academic Excellence</h3>
-        <p>Rigorous coursework, research, and design work at the core of the honors curriculum.</p>
-      </div>
-    </article>
-    <article class="xp-row text-only">
-      <div class="xp-text">
-        <p class="xp-meta">03</p>
-        <h3>Commitment to Service</h3>
-        <p>Service learning, mentoring, and community engagement tied to the SDGs and Impact Areas.</p>
-      </div>
-    </article>
-    <article class="xp-row text-only">
-      <div class="xp-text">
-        <p class="xp-meta">04</p>
-        <h3>Global Competency</h3>
-        <p>The required semester abroad and the cross-cultural work that widens an engineering perspective.</p>
-      </div>
-    </article>
-    <article class="xp-row text-only">
-      <div class="xp-text">
-        <p class="xp-meta">05</p>
-        <h3>Leadership Development</h3>
-        <p>Team leadership, mentoring, and the cohort seminar series.</p>
-      </div>
-    </article>
+    <ol class="windows">
+      <li><span class="win-num">01</span><span class="win-title">Professional Development</span><span class="win-desc">Internships, research, certifications, and conferences that build the engineering career.</span></li>
+      <li><span class="win-num">02</span><span class="win-title">Academic Excellence</span><span class="win-desc">Rigorous coursework, research, and design work at the core of the honors curriculum.</span></li>
+      <li><span class="win-num">03</span><span class="win-title">Commitment to Service</span><span class="win-desc">Service learning, mentoring, and community engagement tied to the SDGs and Impact Areas.</span></li>
+      <li><span class="win-num">04</span><span class="win-title">Global Competency</span><span class="win-desc">The required semester abroad and the cross-cultural work that widens an engineering perspective.</span></li>
+      <li><span class="win-num">05</span><span class="win-title">Leadership Development</span><span class="win-desc">Team leadership, mentoring, and the cohort seminar series.</span></li>
+    </ol>
+
+    <h2 class="section-heading" id="gallery">Gallery</h2>
+
+    <div class="gallery">
+      <figure class="gallery-tile"><img src="photos/glass/un-general-assembly.jpg" alt="The UN General Assembly Hall" loading="lazy"></figure>
+      <figure class="gallery-tile"><img src="photos/glass/big-ben.jpg" alt="Big Ben and the Houses of Parliament at sunset" loading="lazy"></figure>
+      <figure class="gallery-tile"><img src="photos/glass/marina-bay.jpg" alt="Marina Bay Sands and the Singapore skyline at night" loading="lazy"></figure>
+      <figure class="gallery-tile"><img src="photos/glass/padmanabhaswamy-temple.jpg" alt="Sri Padmanabhaswamy Temple and its tank, Thiruvananthapuram" loading="lazy"></figure>
+    </div>
+    <div class="gallery gallery-more" id="gallery-more" hidden>
+      <figure class="gallery-tile"><img src="photos/glass/quantum-summit.jpg" alt="Adithya at the NYC Quantum Summit 2026 at NYU" loading="lazy"></figure>
+      <figure class="gallery-tile"><img src="photos/glass/golden-rule-mosaic.jpg" alt="Norman Rockwell's Golden Rule mosaic at the United Nations" loading="lazy"></figure>
+      <figure class="gallery-tile"><img src="photos/glass/london-eye.jpg" alt="The London Eye across the Thames" loading="lazy"></figure>
+      <figure class="gallery-tile"><img src="photos/glass/st-pauls.jpg" alt="The west front of St Paul's Cathedral, London" loading="lazy"></figure>
+      <figure class="gallery-tile"><img src="photos/glass/sheep-grassland.jpg" alt="Sheep grazing on open grassland" loading="lazy"></figure>
+      <figure class="gallery-tile"><img src="photos/glass/beach-dusk.jpg" alt="A beach at dusk under a crescent moon" loading="lazy"></figure>
+      <figure class="gallery-tile"><img src="photos/glass/buddha-garden.jpg" alt="A seated Buddha statue in a garden" loading="lazy"></figure>
+      <figure class="gallery-tile"><img src="photos/glass/un-sdg-display.jpg" alt="Adithya at the UN Sustainable Development Goals display" loading="lazy"></figure>
+    </div>
+    <button class="gallery-toggle" type="button" aria-expanded="false" aria-controls="gallery-more"><span>More photos</span></button>
   </main>
 
   <script>
@@ -524,6 +576,15 @@
       }, { threshold: 0.05, rootMargin: '0px 0px -4% 0px' });
       targets.forEach(el => observer.observe(el));
     })();
+  </script>
+  <script>
+    document.querySelector('.gallery-toggle').addEventListener('click', e => {
+      const button = e.currentTarget;
+      const more = document.getElementById(button.getAttribute('aria-controls'));
+      more.hidden = !more.hidden;
+      button.setAttribute('aria-expanded', String(!more.hidden));
+      button.querySelector('span').textContent = more.hidden ? 'More photos' : 'Fewer photos';
+    });
   </script>
 </body>
 </html>

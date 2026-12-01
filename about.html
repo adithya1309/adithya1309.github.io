@@ -77,6 +77,7 @@
     }
     .topbar .wordmark:hover::after { transform: scaleX(1); }
     .topbar nav { display: flex; gap: 24px; }
+    .topbar nav a { font-family: var(--sans); font-weight: 500; }
     .topbar nav a {
       color: var(--ink);
       text-decoration: none;
@@ -193,8 +194,15 @@
     .edu-list { list-style: none; display: grid; gap: 30px; }
     .edu-item {
       display: grid;
-      grid-template-columns: 9rem minmax(0, 1fr);
+      grid-template-columns: 9rem minmax(0, 1fr) auto;
       gap: 4px 32px;
+    }
+    .edu-location {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: right;
+      white-space: nowrap;
+      padding-top: 0.3em;
     }
     .edu-years {
       font-family: var(--serif);
@@ -241,6 +249,7 @@
       .about-hero { grid-template-columns: 1fr; }
       .about-photo { max-width: 420px; }
       .edu-item { grid-template-columns: 1fr; }
+      .edu-location { text-align: left; padding-top: 0; }
     }
     @media (max-width: 560px) {
       .topbar nav { gap: 14px; }
@@ -297,6 +306,36 @@
             <p class="edu-detail">B.S. Mathematics &amp; Physics<br>Tandon School of Engineering and Courant Institute<br>Coursework: Multivariable Calculus, Linear Algebra, ODEs, Probability &amp; Statistics, Physics I-III, Analytical Mechanics, Electricity &amp; Magnetism, Modern Physics, Statics, Materials Science</p>
             <p class="edu-note">GPA 3.6 · Honors Program · Dean&rsquo;s List</p>
           </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="edu-block">
+      <h2 class="block-label">Experience</h2>
+      <ol class="edu-list">
+        <li class="edu-item">
+          <p class="edu-years">May-Jul 2026</p>
+          <div class="edu-body">
+            <p class="edu-name">Intern</p>
+            <p class="edu-detail">Buglerock Capital</p>
+          </div>
+          <p class="edu-location">Singapore</p>
+        </li>
+        <li class="edu-item">
+          <p class="edu-years">Sep 2025-present</p>
+          <div class="edu-body">
+            <p class="edu-name">Teaching Assistant</p>
+            <p class="edu-detail">NYU Engineering &amp; Design</p>
+          </div>
+          <p class="edu-location">Brooklyn, NY</p>
+        </li>
+        <li class="edu-item">
+          <p class="edu-years">Sep 2025-present</p>
+          <div class="edu-body">
+            <p class="edu-name">Recovery Engineer</p>
+            <p class="edu-detail">Rogue Aerospace</p>
+          </div>
+          <p class="edu-location">Brooklyn, NY</p>
         </li>
       </ol>
     </section>
